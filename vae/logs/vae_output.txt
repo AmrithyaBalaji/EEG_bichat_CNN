@@ -1,0 +1,54 @@
+ialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(ckpt_file, map_location=device)
+
+Patient-level accuracy (LOO, latent + logistic regression): 0.5158
+              precision    recall  f1-score   support
+
+           0       0.79      0.47      0.59        70
+           1       0.30      0.64      0.41        25
+
+    accuracy                           0.52        95
+   macro avg       0.54      0.56      0.50        95
+weighted avg       0.66      0.52      0.54        95
+
+[[33 37]
+ [ 9 16]]
+Patient-level ROC-AUC: 0.5646
+
+
+
+
+VAE latents (beta 16): patient-level accuracy 0.6105, ROC-AUC 0.5309
+              precision    recall  f1-score   support
+
+           0       0.79      0.64      0.71        70
+           1       0.34      0.52      0.41        25
+
+    accuracy                           0.61        95
+   macro avg       0.57      0.58      0.56        95
+weighted avg       0.67      0.61      0.63        95
+
+[[45 25]
+ [12 13]]
+permutation null AUC: mean 0.457, 95th percentile 0.605, p = 0.2587
+
+Summary (patient-level ROC-AUC, leave-one-patient-out)
+  Welch band power: 0.4891
+  VAE latents, beta 1: 0.5040
+  VAE latents, beta 4: 0.5674
+  VAE latents, beta 16: 0.5309
+
+   the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+Welch band power: patient-level accuracy 0.6000, ROC-AUC 0.4891
+              precision    recall  f1-score   support
+
+           0       0.77      0.66      0.71        70
+           1       0.31      0.44      0.37        25
+
+    accuracy                           0.60        95
+   macro avg       0.54      0.55      0.54        953
+weighted avg       0.65      0.60      0.62        95
+
+[[46 24]
+ [14 11]]33

@@ -1,0 +1,33 @@
+The file has 63 patients, the same ones as before. 50 have the same value in label and VM, and 13 have different values.
+
+Counts
+
+┌────────┬─────┬─────┐
+│ Column │  0  │  1  │
+├────────┼─────┼─────┤
+│ label  │ 46  │ 17  │
+├────────┼─────┼─────┤
+│ VM     │ 47  │ 16  │
+└────────┴─────┴─────┘
+
+Cross-tabulation
+
+┌───────────┬────────┬────────┬───────┐
+│           │ VM = 0 │ VM = 1 │ Total │
+├───────────┼────────┼────────┼───────┤
+│ label = 0 │ 40     │ 6      │ 46    │
+├───────────┼────────┼────────┼───────┤
+│ label = 1 │ 7      │ 10     │ 17    │
+├───────────┼────────┼────────┼───────┤
+│ Total     │ 47     │ 16     │ 63    │
+└───────────┴────────┴────────┴───────┘
+
+The 13 patients that differ
+
+┌──────────────────────────────────────────┬────────────────────────────────────┐
+│          label = 1, VM = 0 (7)           │       label = 0, VM = 1 (6)        │
+├──────────────────────────────────────────┼────────────────────────────────────┤
+│ 8093, 8174, 8228, 8250, 8279, 8286, 8300 │ 8210, 8243, 8257, 8264, 8291, 8438 │
+└──────────────────────────────────────────┴────────────────────────────────────┘
+
+Of the 17 patients with label = 1, only 10 also have VM = 1. So if you train on VM instead of label, the results will be quite different. Several of the dead patients the models kept getting wrong are on the left list: 8093, 8250, 8228 and 8300.
